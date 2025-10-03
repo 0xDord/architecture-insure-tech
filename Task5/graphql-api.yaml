@@ -1,0 +1,79 @@
+# GraphQL API Schema для Клиентского Сервиса
+# Эквивалент REST API из api.yaml
+
+schema:
+  query: Query
+
+type Query {
+  # Получить информацию о клиенте по ID
+  # Эквивалент: GET /clients/{id}
+  client(id: ID!): Client
+  
+  # Получить список всех клиентов (расширенная функциональность)
+  clients: [Client]
+}
+
+type Client {
+  id: ID!
+  name: String!
+  age: Int!
+  
+  # Связанные данные - можно запрашивать по необходимости
+  # Эквивалент: GET /clients/{id}/documents
+  documents: [Document!]
+  
+  # Эквивалент: GET /clients/{id}/relatives
+  relatives: [Relative!]
+}
+
+type Document {
+  id: ID!
+  type: String!
+  number: String!
+  issueDate: String!
+  expiryDate: String!
+}
+
+type Relative {
+  id: ID!
+  relationType: String!
+  name: String!
+  age: Int!
+}
+
+# Дополнительные типы для расширенной функциональности
+type ClientConnection {
+  edges: [ClientEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ClientEdge {
+  node: Client!
+  cursor: String!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+# Input типы для мутаций (если потребуются в будущем)
+input ClientInput {
+  name: String!
+  age: Int!
+}
+
+input DocumentInput {
+  type: String!
+  number: String!
+  issueDate: String!
+  expiryDate: String!
+}
+
+input RelativeInput {
+  relationType: String!
+  name: String!
+  age: Int!
+}
