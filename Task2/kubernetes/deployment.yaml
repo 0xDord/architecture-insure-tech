@@ -14,7 +14,7 @@
       spec:
         containers:
           - name: insure-tech-container
-            image: ghcr.io/yandex-practicum/scaletestapp:latest
+            image: scaletestapp:latest
             imagePullPolicy: IfNotPresent
             resources:
               requests:
